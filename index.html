@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Inclusive Communication • Pro</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#05070d;--glass:rgba(255,255,255,0.05);--line:rgba(255,255,255,0.08);
+  --text:#e5e7eb;--muted:#9ca3af;--accent:#7c9cff;
+}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);height:100vh;overflow:hidden}
+
+.bg{position:fixed;inset:0;background:
+ radial-gradient(circle at 10% 20%, rgba(124,156,255,0.12), transparent 40%),
+ radial-gradient(circle at 90% 80%, rgba(168,85,247,0.10), transparent 40%),
+ radial-gradient(circle at 50% 50%, rgba(255,255,255,0.03), transparent 60%),
+ var(--bg);
+ filter: blur(12px);
+}
+
+.app{display:grid;grid-template-columns: 1.1fr .9fr;gap:18px; padding:22px;height:100%}
+.panel{background:var(--glass);backdrop-filter:blur(42px);border:1px solid var(--line);border-radius:24px;
+ box-shadow:0 25px 90px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.08);
+}
+
+.left{display:grid;grid-template-rows:auto auto 1fr auto;gap:14px;padding:18px}
+.right{display:grid;grid-template-rows: 1fr auto;gap:14px;padding:18px}
+
+.header{display:flex;align-items:center}
+.logo{font-size:26px;margin-right:10px;filter:drop-shadow(0 0 10px rgba(255,255,255,.3))}
+.title h1{font-size:16px;font-weight:600}
+.title p{font-size:11px;color:var(--muted)}
+.status{margin-left:auto;display:flex;align-items:center;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 12px #34d399,0 0 30px #34d399;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+
+.toolbar{display:flex;gap:10px}
+.toggle,button{border:1px solid var(--line);background:var(--glass);color:#fff;border-radius:22px;padding:8px 14px;cursor:pointer;position:relative;overflow:hidden}
+button::before,.toggle::before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent,rgba(255,255,255,.35),transparent);transform:translateX(-100%)}
+button:hover::before,.toggle:hover::before{transform:translateX(100%);transition:.6s}
+
+.about{padding:14px;border-radius:16px;background:linear-gradient(145deg, rgba(255,255,255,.04), rgba(255,255,255,.02));border:1px solid var(--line)}
+.about h2{font-size:12px;margin-bottom:6px}
+.about p{font-size:11px;color:var(--muted);line-height:1.5}
+
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.card{padding:12px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--line);text-align:center;transition:.25s}
+.card:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 12px 40px rgba(0,0,0,.6)}
+
+.steps{display:flex;flex-direction:column;gap:10px}
+.step{display:flex;justify-content:space-between;align-items:center;padding:12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);transition:.25s}
+.step:hover{transform:translateX(8px)}
+
+.camera{position:relative;border-radius:18px;border:1px solid var(--line);overflow:hidden;background:#000}
+.camera video{width:100%;height:100%;object-fit:cover;opacity:.9}
+.camera .overlay{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%, transparent 40%, rgba(0,0,0,.5));pointer-events:none}
+
+.hud{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gauge, .history{border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.04);padding:12px}
+.gauge canvas{width:100%;height:120px}
+.history ul{list-style:none;max-height:120px;overflow:auto}
+.history li{font-size:11px;color:var(--muted);padding:4px 0;border-bottom:1px dashed rgba(255,255,255,.06)}
+
+.console{height:110px;overflow:auto;background:rgba(0,0,0,.45);border-radius:12px;border:1px solid var(--line);padding:10px;font-size:11px}
+.console div{opacity:0;animation:fadeLog .25s forwards}
+@keyframes fadeLog{to{opacity:1}}
+
+.footer{font-size:10px;color:#6b7280;text-align:center}
+
+.light{--bg:#eef2f7;--glass:rgba(255,255,255,.6);--line:rgba(0,0,0,.08);--text:#0b1220;--muted:#475569}
+
+</style>
+</head>
+
+<body>
+<div class="bg"></div>
+
+<div class="app">
+
+<!-- LEFT -->
+<div class="panel left">
+  <div class="header">
+    <div class="logo">🤟</div>
+    <div class="title">
+      <h1>Inclusive Communication</h1>
+      <p>Real-time Sign → Text + Voice</p>
+    </div>
+    <div class="status"><div class="dot"></div><span>Ready</span></div>
+  </div>
+
+  <div class="toolbar">
+    <button onclick="run('extract')">Extract</button>
+    <button onclick="run('train')">Train</button>
+    <button onclick="startLive()">Live</button>
+    <button class="toggle" onclick="toggleVoice()" id="voiceBtn">Voice: Off</button>
+    <button class="toggle" onclick="toggleTheme()">Theme</button>
+  </div>
+
+  <div class="about">
+    <h2>About</h2>
+    <p>
+      Premium real-time system converting hand gestures into text and speech using MediaPipe landmarks
+      and a trained neural network. Built for accessibility, speed, and clarity in everyday communication.
+    </p>
+  </div>
+
+  <div class="metrics">
+    <div class="card">Dataset<br><b id="ds">—</b></div>
+    <div class="card">Landmarks<br><b id="lm">—</b></div>
+    <div class="card">Model<br><b id="md">—</b></div>
+  </div>
+
+  <div class="steps">
+    <div class="step">Extract Landmarks <button onclick="run('extract')">Run</button></div>
+    <div class="step">Train Model <button onclick="run('train')">Run</button></div>
+    <div class="step">Live Recognition <button onclick="startLive()">Run</button></div>
+  </div>
+
+  <div class="console" id="console"></div>
+  <div class="footer">CSE • 2026 • Pro UI</div>
+</div>
+
+<!-- RIGHT -->
+<div class="panel right">
+  <div class="camera">
+    <video id="cam" autoplay muted playsinline></video>
+    <div class="overlay"></div>
+  </div>
+
+  <div class="hud">
+    <div class="gauge">
+      <canvas id="chart"></canvas>
+      <div style="font-size:11px;color:var(--muted);margin-top:6px">Confidence</div>
+    </div>
+    <div class="history">
+      <ul id="history"></ul>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+let voice=false;
+const synth = window.speechSynthesis;
+
+function log(msg){const c=consoleEl();const d=document.createElement('div');d.innerText=msg;c.appendChild(d);c.scrollTop=c.scrollHeight}
+function consoleEl(){return document.getElementById('console')}
+
+function toggleVoice(){voice=!voice;document.getElementById('voiceBtn').innerText='Voice: '+(voice?'On':'Off')}
+function speak(t){ if(!voice) return; const u=new SpeechSynthesisUtterance(t); synth.speak(u) }
+
+function toggleTheme(){document.body.classList.toggle('light')}
+
+async function run(type){
+  log('Running '+type+'...');
+  try{
+    await pywebview.api[type=="extract"?"extract_landmarks":type=="train"?"train_model":"live_recognition"]();
+  }catch(e){log('Error: '+e.message)}
+}
+
+// CAMERA (browser side preview)
+async function startCam(){
+  try{
+    const s = await navigator.mediaDevices.getUserMedia({video:true});
+    document.getElementById('cam').srcObject = s;
+  }catch(e){ log('Camera error: '+e.message) }
+}
+
+async function startLive(){
+  startCam();
+  run('live');
+}
+
+// SIMPLE CONFIDENCE ANIM (mock, you can hook real values)
+const ctx = document.getElementById('chart').getContext('2d');
+let val=0.2;
+function draw(){
+  const w=ctx.canvas.width=ctx.canvas.clientWidth;
+  const h=ctx.canvas.height=120;
+  ctx.clearRect(0,0,w,h);
+  val += (Math.random()-.5)*.1; val=Math.max(.05,Math.min(.95,val));
+  const barW = w*val;
+  ctx.fillRect(0,h-20,barW,8);
+  requestAnimationFrame(draw);
+}
+draw();
+
+// HISTORY (append predictions)
+function pushHistory(t){
+  const ul=document.getElementById('history');
+  const li=document.createElement('li');
+  li.innerText = new Date().toLocaleTimeString()+" • "+t;
+  ul.prepend(li);
+  speak(t);
+}
+
+// EXPOSE for Python to call via pywebview if needed
+window.pushHistory = pushHistory;
+
+async function load(){
+  try{
+    const r=await pywebview.api.get_info();
+    const d=JSON.parse(r);
+    ds.innerText=d.dataset; lm.innerText=d.landmarks; md.innerText=d.model;
+  }catch{}
+}
+window.addEventListener('pywebviewready',load);
+</script>
+
+</body>
+</html>
